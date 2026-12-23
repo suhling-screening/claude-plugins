@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DSGVO-Kit: lokaler Musterscan nach personenbezogenen Daten im Quellcode.
+"""suhling screening privacy: lokaler Musterscan nach personenbezogenen Daten im Quellcode.
 
 Nur Standardbibliothek, kein Netzwerkzugriff. Gibt JSON aus.
 Aufruf: python3 pii_scan.py [PFAD] [--max-treffer N]
@@ -186,7 +186,7 @@ def scan(root, max_hits):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="DSGVO-Kit: Scan nach personenbezogenen Daten")
+    ap = argparse.ArgumentParser(description="suhling screening privacy: Scan nach personenbezogenen Daten")
     ap.add_argument("pfad", nargs="?", default=".")
     ap.add_argument("--max-treffer", type=int, default=400)
     args = ap.parse_args()

@@ -1,8 +1,8 @@
 {
-  "name": "dsgvo-kit",
-  "displayName": "DSGVO-Kit (suhling tooling)",
-  "version": "0.3.0",
-  "description": "Datenschutz-Prüfung im Code für Deutschland, Österreich und die Schweiz (DSGVO, BDSG, österr. DSG, Schweizer revDSG): personenbezogene Daten finden, Datenflüsse und Drittlandtransfers analysieren, Entwürfe für Verarbeitungsverzeichnis, TOMs und DSFA-Schwellwertanalyse erstellen, AV-Verträge gegen Art. 28 DSGVO prüfen. Liefert technische Entwürfe, keine Rechtsberatung.",
+  "name": "screening-privacy",
+  "displayName": "suhling screening privacy – Die Datenschutz-Eule",
+  "version": "0.4.0",
+  "description": "Die Datenschutz-Eule von suhling tooling. Datenschutz beginnt im Quellcode: findet personenbezogene Daten, zeigt Datenflüsse und Drittlandtransfers, erstellt Entwürfe für Verarbeitungsverzeichnis, TOMs und DSFA-Schwellwertanalyse und prüft AV-Verträge. Für Deutschland, Österreich und die Schweiz. Technische Entwürfe, keine Rechtsberatung.",
   "author": {
     "name": "suhling tooling GmbH"
   },

@@ -1,14 +1,14 @@
 {
-  "name": "suhling-tooling",
-  "description": "Claude-Code-Plugins von suhling tooling, zuerst Datenschutz für Deutschland, Österreich und die Schweiz direkt im Entwicklungsprozess.",
+  "name": "suhling-screening",
+  "description": "suhling screening von suhling tooling: KI-gestützte Prüfungen direkt im Quellcode. Datenschutz beginnt im Quellcode.",
   "owner": {
     "name": "suhling tooling GmbH"
   },
   "plugins": [
     {
-      "name": "dsgvo-kit",
-      "source": "./plugins/dsgvo-kit",
-      "description": "Datenschutz-Prüfung im Code für DE, AT und CH: personenbezogene Daten finden, Datenflüsse analysieren, Verzeichnis-, TOM- und DSFA-Entwürfe erstellen, AV-Verträge prüfen.",
+      "name": "screening-privacy",
+      "source": "./screening-privacy",
+      "description": "Die Datenschutz-Eule: findet personenbezogene Daten im Code, zeigt Datenflüsse, erstellt Entwürfe für Verzeichnis, TOMs und DSFA-Schwellwert, prüft AV-Verträge. Für DE, AT und CH.",
       "category": "compliance",
       "tags": [
         "dsgvo",
