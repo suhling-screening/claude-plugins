@@ -1,0 +1,51 @@
+{
+  "name": "screening-green",
+  "displayName": "suhling screening green – Die Grüne Eule",
+  "version": "0.1.0",
+  "description": "Die Grüne Eule von suhling tooling. Nachhaltigkeit beginnt im Quellcode: findet Energiefresser im Code, prüft Infrastruktur, Web-Gewicht und KI-Aufrufe, berechnet die SCI-Kennzahl nach ISO/IEC 21031 als Schätzung und prüft Umweltaussagen auf Greenwashing-Risiken. Für Deutschland, Österreich und die Schweiz. Technische Schätzung, keine Zertifizierung und keine Rechtsberatung.",
+  "author": {
+    "name": "suhling tooling GmbH"
+  },
+  "license": "MIT",
+  "keywords": [
+    "green-software",
+    "nachhaltigkeit",
+    "sustainability",
+    "co2",
+    "energie",
+    "sci",
+    "iso21031",
+    "wsg",
+    "blauer-engel",
+    "greenwashing",
+    "esg",
+    "dach"
+  ],
+  "userConfig": {
+    "rechtsraum": {
+      "type": "string",
+      "title": "Rechtsraum",
+      "description": "Welches Recht gilt: DE, AT, CH oder DACH (alle drei vergleichen).",
+      "options": [
+        "DE",
+        "AT",
+        "CH",
+        "DACH"
+      ],
+      "default": "DE"
+    },
+    "organisation": {
+      "type": "string",
+      "title": "Organisation",
+      "description": "Name des Unternehmens oder Projekts, das geprüft wird. Wird in Berichte eingesetzt.",
+      "default": "[Organisation eintragen]"
+    },
+    "ausgabe_ordner": {
+      "type": "string",
+      "title": "Ausgabeordner",
+      "description": "Ordner im Projekt, in den Berichte und Entwürfe geschrieben werden.",
+      "default": "docs/green"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png"
+}

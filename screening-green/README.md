@@ -1,16 +1,39 @@
-# suhling screening green (Idee)
+# suhling screening green – Die Grüne Eule
 
-Status: Idee vom 23.12.2026, noch nicht gebaut. Reihenfolge in der Familie: 5.
+**Nachhaltigkeit beginnt im Quellcode.** Ein Plugin für Claude Code von suhling tooling.
 
-Prüft die Nachhaltigkeit von Software ("Green Software").
+Die Grüne Eule zeigt dir, wo deine Software unnötig Strom, Rechenleistung und Daten verbraucht, und wie du das änderst. Fast immer sinken dabei auch deine Cloud-Kosten. Außerdem schützt sie dich vor Greenwashing-Aussagen, die ab September 2026 verboten sind.
 
-Geplante Prüfungen:
-- Energie-Hotspots im Code (Polling, ineffiziente Abfragen, fehlendes Caching, große Bilder und Bundles)
-- Infrastruktur: Cloud-Region und Strommix, Überdimensionierung, Testumgebungen ohne Abschaltung
-- Web-Gewicht und CO2 pro Seitenaufruf (W3C Web Sustainability Guidelines)
-- SCI-Kennzahl nach ISO/IEC 21031
-- Vermeidbare KI-Aufrufe
-- Green-Claims-Check (Empowering-Consumers-Richtlinie)
-- Bausteine für Nachhaltigkeitsberichte, Kriterien Blauer Engel für Software
+## Was sie für dich tut
 
-MeisterTask-Karte: https://www.meistertask.com/app/task/pAWQffJS
+- **Findet Energiefresser im Code:** ständiges Abfragen, doppelte Datenbankzugriffe, fehlendes Caching, unnötige KI-Aufrufe.
+- **Prüft deine Cloud:** Region und Strommix, zu große Server, Testumgebungen, die nachts durchlaufen, Speicher ohne Löschregeln.
+- **Wiegt deine Website:** große Bilder, Videos, Schriften und Skripte, mit CO2-Schätzung je Seitenaufruf.
+- **Berechnet die SCI-Kennzahl** nach ISO/IEC 21031 als nachvollziehbare Schätzung.
+- **Prüft Umweltaussagen** wie "klimaneutral" oder "grünes Hosting" und schlägt belegbare Formulierungen vor.
+- **Schaut bei jeder Änderung mit.**
+
+## Befehle
+
+| Befehl | Was passiert |
+| --- | --- |
+| `/screening-green:audit` | Komplettes Nachhaltigkeits-Screening mit Bericht |
+| `/screening-green:energie-hotspots` | Energiefresser im Code |
+| `/screening-green:infrastruktur` | Cloud, Region, Server, Speicher |
+| `/screening-green:web-gewicht` | Seitengewicht und CO2 je Seitenaufruf |
+| `/screening-green:sci-kennzahl` | Software Carbon Intensity (ISO/IEC 21031) |
+| `/screening-green:green-claims` | Umweltaussagen auf Greenwashing prüfen |
+| `/screening-green:green-review` | Review einer Änderung vor dem Merge |
+
+## Installation
+
+```
+/plugin marketplace add sta-ps/suhling-tooling-plugins
+/plugin install screening-green@suhling-screening
+```
+
+Der Scanner arbeitet lokal ohne Netzwerk.
+
+**Wichtig:** Alle Werte sind Schätzungen, keine Messung, keine Zertifizierung und keine Rechtsberatung.
+
+Lizenz: MIT · suhling tooling GmbH

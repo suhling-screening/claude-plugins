@@ -1,12 +1,36 @@
-# suhling screening compliance (geplant)
+# suhling screening compliance – Die Compliance-Eule
 
-Status: Idee, noch nicht gebaut. Reihenfolge in der Familie: 4. Name offen (eventuell screening-web oder screening-legal).
+**Compliance beginnt im Quellcode.** Ein Plugin für Claude Code von suhling tooling.
 
-Prüft weitere Pflichten, die sich im Code nachprüfen lassen.
+Die Compliance-Eule prüft die Pflichten, die man im Code nachsehen kann und die oft zu Abmahnungen führen. Sie sagt dir in verständlichen Worten, was fehlt, und schlägt die Änderung gleich vor.
 
-Geplante Prüfungen:
-- Barrierefreiheit nach BFSG / WCAG 2.1 AA
-- Open-Source-Lizenzen (z. B. GPL in geschlossenen Produkten, fehlende Hinweise)
-- Pflichten im Online-Handel: Impressum, Kündigungsbutton (§ 312k BGB), Bestell-Button, Preisangaben
+## Was sie für dich tut
 
-ISO 37301 als Managementsystem passt eher zur Beratung (SMC).
+- **Barrierefreiheit:** Prüft deine Website oder App nach WCAG 2.1 AA, wie es das Barrierefreiheitsstärkungsgesetz (DE) und das Barrierefreiheitsgesetz (AT) seit Juni 2025 verlangen, und schreibt die Erklärung zur Barrierefreiheit als Entwurf.
+- **Open-Source-Lizenzen:** Findet GPL, AGPL und unbekannte Lizenzen in deinen Abhängigkeiten, bevor ein Kunde oder Käufer fragt, und erstellt die Lizenzliste.
+- **Online-Handel:** Prüft Impressum, Bestellbutton, Kündigungsbutton, Widerrufsbutton und Preisangaben und findet veraltete Links auf die abgeschaltete EU-Streitschlichtungsplattform.
+- **Schaut bei jeder Änderung mit.**
+- **Kennt drei Länder:** Deutschland, Österreich und die Schweiz.
+
+## Befehle
+
+| Befehl | Was passiert |
+| --- | --- |
+| `/screening-compliance:audit` | Komplettes Compliance-Screening mit Bericht |
+| `/screening-compliance:barrierefreiheit` | Barrierefreiheit nach WCAG, BFSG, BaFG |
+| `/screening-compliance:lizenzen` | Open-Source-Lizenzen und Lizenzliste |
+| `/screening-compliance:online-handel` | Pflichten im Onlineshop und bei Abos |
+| `/screening-compliance:compliance-review` | Review einer Änderung vor dem Merge |
+
+## Installation
+
+```
+/plugin marketplace add sta-ps/suhling-tooling-plugins
+/plugin install screening-compliance@suhling-screening
+```
+
+Der Scanner arbeitet lokal ohne Netzwerk.
+
+**Wichtig:** Technische Prüfung, keine Rechtsberatung. Pflichttexte bitte rechtlich prüfen lassen.
+
+Lizenz: MIT · suhling tooling GmbH

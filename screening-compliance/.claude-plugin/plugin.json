@@ -1,0 +1,52 @@
+{
+  "name": "screening-compliance",
+  "displayName": "suhling screening compliance – Die Compliance-Eule",
+  "version": "0.1.0",
+  "description": "Die Compliance-Eule von suhling tooling. Prüft im Quellcode, was sich prüfen lässt: Barrierefreiheit nach BFSG, österr. BaFG und WCAG 2.1 AA, Open-Source-Lizenzen und Pflichten im Online-Handel (Impressum, Bestell-, Kündigungs- und Widerrufsbutton, Preisangaben). Für Deutschland, Österreich und die Schweiz. Technische Prüfung, keine Rechtsberatung.",
+  "author": {
+    "name": "suhling tooling GmbH"
+  },
+  "license": "MIT",
+  "keywords": [
+    "compliance",
+    "barrierefreiheit",
+    "bfsg",
+    "bafg",
+    "wcag",
+    "accessibility",
+    "lizenzen",
+    "open-source",
+    "oss",
+    "impressum",
+    "kuendigungsbutton",
+    "e-commerce",
+    "dach"
+  ],
+  "userConfig": {
+    "rechtsraum": {
+      "type": "string",
+      "title": "Rechtsraum",
+      "description": "Welches Recht gilt: DE, AT, CH oder DACH (alle drei vergleichen).",
+      "options": [
+        "DE",
+        "AT",
+        "CH",
+        "DACH"
+      ],
+      "default": "DE"
+    },
+    "organisation": {
+      "type": "string",
+      "title": "Organisation",
+      "description": "Name des Unternehmens oder Projekts, das geprüft wird. Wird in Berichte eingesetzt.",
+      "default": "[Organisation eintragen]"
+    },
+    "ausgabe_ordner": {
+      "type": "string",
+      "title": "Ausgabeordner",
+      "description": "Ordner im Projekt, in den Berichte und Entwürfe geschrieben werden.",
+      "default": "docs/compliance"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png"
+}

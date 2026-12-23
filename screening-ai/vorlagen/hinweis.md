@@ -1,0 +1,3 @@
+---
+
+> **Hinweis:** Dieses Dokument ist ein automatisch erstellter Entwurf (suhling screening ai, suhling tooling) und keine Rechtsberatung, weder nach EU-, deutschem, österreichischem noch Schweizer Recht. Die Einstufung nach der KI-Verordnung beruht auf einer technischen Analyse des Codes und den Angaben des Nutzers. Ob ein KI-System verboten, hochriskant oder transparenzpflichtig ist und welche Rolle (Anbieter, Betreiber) vorliegt, ist als Prüfpunkt markiert und muss von der Organisation oder einer fachkundigen Beratung entschieden werden. Fristen haben sich durch den Digital Omnibus geändert; tagesaktuell prüfen.

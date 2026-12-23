@@ -1,0 +1,49 @@
+{
+  "name": "screening-ai",
+  "displayName": "suhling screening ai – Die KI-Eule",
+  "version": "0.1.0",
+  "description": "Die KI-Eule von suhling tooling. KI-Verantwortung beginnt im Quellcode: findet alle KI-Komponenten im Code, ordnet sie nach der KI-Verordnung (EU AI Act) ein, prüft Transparenzpflichten, LLM-Sicherheit nach OWASP und ISO/IEC 42001 und erstellt Entwürfe für die technische Dokumentation. Für Deutschland, Österreich und die Schweiz. Technische Einschätzung, keine Rechtsberatung.",
+  "author": {
+    "name": "suhling tooling GmbH"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ki",
+    "ai",
+    "ai-act",
+    "ki-verordnung",
+    "iso42001",
+    "llm",
+    "genai",
+    "owasp-llm",
+    "transparenz",
+    "dach"
+  ],
+  "userConfig": {
+    "rechtsraum": {
+      "type": "string",
+      "title": "Rechtsraum",
+      "description": "Welches Recht gilt: DE, AT, CH oder DACH (alle drei vergleichen).",
+      "options": [
+        "DE",
+        "AT",
+        "CH",
+        "DACH"
+      ],
+      "default": "DE"
+    },
+    "organisation": {
+      "type": "string",
+      "title": "Organisation",
+      "description": "Name des Unternehmens oder Projekts, das geprüft wird. Wird in Berichte eingesetzt.",
+      "default": "[Organisation eintragen]"
+    },
+    "ausgabe_ordner": {
+      "type": "string",
+      "title": "Ausgabeordner",
+      "description": "Ordner im Projekt, in den Berichte und Entwürfe geschrieben werden.",
+      "default": "docs/ai"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png"
+}

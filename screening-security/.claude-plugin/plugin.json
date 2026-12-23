@@ -1,0 +1,51 @@
+{
+  "name": "screening-security",
+  "displayName": "suhling screening security – Die Sicherheits-Eule",
+  "version": "0.1.0",
+  "description": "Die Sicherheits-Eule von suhling tooling. Sicherheit beginnt im Quellcode: findet Secrets, unsichere Code-Muster und riskante Abhängigkeiten, erstellt SBOM, Bedrohungsmodell nach STRIDE und prüft ISO 27001 Anhang A, NIS-2 und Cyber Resilience Act. Für Deutschland, Österreich und die Schweiz. Technische Prüfung, keine Zertifizierung und keine Rechtsberatung.",
+  "author": {
+    "name": "suhling tooling GmbH"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "sicherheit",
+    "iso27001",
+    "nis2",
+    "cra",
+    "cyber-resilience-act",
+    "sbom",
+    "secrets",
+    "owasp",
+    "stride",
+    "bsi",
+    "dach"
+  ],
+  "userConfig": {
+    "rechtsraum": {
+      "type": "string",
+      "title": "Rechtsraum",
+      "description": "Welches Recht gilt: DE, AT, CH oder DACH (alle drei vergleichen).",
+      "options": [
+        "DE",
+        "AT",
+        "CH",
+        "DACH"
+      ],
+      "default": "DE"
+    },
+    "organisation": {
+      "type": "string",
+      "title": "Organisation",
+      "description": "Name des Unternehmens oder Projekts, das geprüft wird. Wird in Berichte eingesetzt.",
+      "default": "[Organisation eintragen]"
+    },
+    "ausgabe_ordner": {
+      "type": "string",
+      "title": "Ausgabeordner",
+      "description": "Ordner im Projekt, in den Berichte und Entwürfe geschrieben werden.",
+      "default": "docs/security"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png"
+}
