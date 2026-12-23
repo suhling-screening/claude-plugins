@@ -1,0 +1,62 @@
+{
+  "name": "dsgvo-kit",
+  "displayName": "DSGVO-Kit (suhling tooling)",
+  "version": "0.3.0",
+  "description": "Datenschutz-Prüfung im Code für Deutschland, Österreich und die Schweiz (DSGVO, BDSG, österr. DSG, Schweizer revDSG): personenbezogene Daten finden, Datenflüsse und Drittlandtransfers analysieren, Entwürfe für Verarbeitungsverzeichnis, TOMs und DSFA-Schwellwertanalyse erstellen, AV-Verträge gegen Art. 28 DSGVO prüfen. Liefert technische Entwürfe, keine Rechtsberatung.",
+  "author": {
+    "name": "suhling tooling GmbH"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsgvo",
+    "gdpr",
+    "datenschutz",
+    "privacy",
+    "bdsg",
+    "tdddg",
+    "compliance",
+    "vvt",
+    "tom",
+    "avv",
+    "dsfa",
+    "dsg",
+    "revdsg",
+    "nfadp",
+    "oesterreich",
+    "schweiz",
+    "dach"
+  ],
+  "userConfig": {
+    "rechtsraum": {
+      "type": "string",
+      "title": "Rechtsraum",
+      "description": "Welches Recht gilt: DE (DSGVO, BDSG, TDDDG), AT (DSGVO, österr. DSG, TKG 2021), CH (revDSG, DSV, FMG) oder DACH (alle drei vergleichen).",
+      "options": [
+        "DE",
+        "AT",
+        "CH",
+        "DACH"
+      ],
+      "default": "DE"
+    },
+    "verantwortlicher": {
+      "type": "string",
+      "title": "Verantwortlicher",
+      "description": "Name und Anschrift des Verantwortlichen nach Art. 4 Nr. 7 DSGVO, z. B. 'Muster GmbH, Musterstr. 1, 12345 Musterstadt'. Wird in Entwürfe eingesetzt.",
+      "default": "[Verantwortlichen eintragen]"
+    },
+    "dsb_kontakt": {
+      "type": "string",
+      "title": "Datenschutzbeauftragter",
+      "description": "Name und Kontakt des Datenschutzbeauftragten. Leer lassen, wenn keiner benannt ist.",
+      "default": "[Datenschutzbeauftragten eintragen oder 'nicht benannt']"
+    },
+    "ausgabe_ordner": {
+      "type": "string",
+      "title": "Ausgabeordner",
+      "description": "Ordner im Projekt, in den Berichte und Entwürfe geschrieben werden.",
+      "default": "docs/datenschutz"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png"
+}
