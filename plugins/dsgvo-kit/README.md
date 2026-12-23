@@ -22,7 +22,7 @@ Claude nutzt die Skills auch von selbst, wenn eine Frage passt (außer `audit`, 
 ## Installation
 
 ```
-/plugin marketplace add <github-user>/<repo>
+/plugin marketplace add sta-ps/suhling-tooling-plugins
 /plugin install dsgvo-kit@suhling-tooling
 ```
 

@@ -9,6 +9,6 @@ Plugins von suhling tooling: Werkzeuge für Claude Code, zuerst für Datenschutz
 | [dsgvo-kit](plugins/dsgvo-kit/README.md) | DSGVO-Prüfung im Code: PII-Scan, Datenflüsse, VVT, TOMs, AVV-Check, DSFA-Schwellwert, Privacy-Review |
 
 ```
-/plugin marketplace add <github-user>/<repo>
+/plugin marketplace add sta-ps/suhling-tooling-plugins
 /plugin install dsgvo-kit@suhling-tooling
 ```
