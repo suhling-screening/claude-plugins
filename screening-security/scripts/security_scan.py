@@ -28,8 +28,8 @@ SECRET_PATTERNS = [
     ("Slack Token", "hoch", r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
     ("Stripe Live Key", "hoch", r"\b(sk|rk)_live_[A-Za-z0-9]{20,}\b"),
     ("Google API Key", "mittel", r"\bAIza[0-9A-Za-z_-]{35}\b"),
-    ("OpenAI API Key", "hoch", r"\bsk-(proj-)?[A-Za-z0-9_-]{32,}\b"),
-    ("Anthropic API Key", "hoch", r"\bsk-ant-[A-Za-z0-9_-]{32,}\b"),
+    ("OpenAI API Key", "hoch", r"\bsk-(proj-|svcacct-)?[A-Za-z0-9_-]{20,}"),
+    ("Anthropic API Key", "hoch", r"\bsk-ant-[A-Za-z0-9_-]{20,}"),
     ("Azure Storage Key / Connection String", "hoch", r"AccountKey=[A-Za-z0-9+/=]{40,}"),
     ("Private Key", "hoch", r"-----BEGIN (RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----"),
     ("JWT", "mittel", r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"),
@@ -37,13 +37,13 @@ SECRET_PATTERNS = [
     ("Generisches Secret im Code", "mittel",
      r"""(?i)\b(api[_-]?key|secret|token|passw(or)?d|pwd|client[_-]?secret|access[_-]?key)\b\s*[:=]\s*["'][^"'\s$<>{}]{8,}["']"""),
 ]
-PLACEHOLDER = re.compile(r"(?i)(example|beispiel|changeme|xxx+|your[_-]|dummy|placeholder|test|<|\$\{|process\.env|os\.environ|getenv)")
+PLACEHOLDER = re.compile(r"(?i)(example|beispiel|changeme|xxx+|your[_-]|dummy|placeholder|<|\$\{|process\.env|os\.environ|getenv)")
 
 CODE_PATTERNS = [
     ("Injection: eval/exec", "hoch", "A03", r"\b(eval|exec)\s*\("),
     ("Injection: Shell mit Benutzereingabe möglich", "hoch", "A03", r"shell\s*=\s*True|child_process\.exec\(|os\.system\(|Runtime\.getRuntime\(\)\.exec|`[^`]*\$\{[^}]*req\."),
     ("Injection: SQL per String-Verkettung", "hoch", "A03",
-     r"""(?i)(execute|query|raw)\s*\(\s*(f["']|["'][^"']*(select|insert|update|delete)[^"']*["']\s*(\+|%|\.format))"""),
+     r"""(?i)\b(execute|query|raw|prepare)\s*\(\s*(f["'`]|[`"'].*?\b(select|insert|update|delete)\b.*?(["']\s*\+|\+\s*["'\w]|\$\{|["']\s*%\s|\.format\())"""),
     ("XSS: ungefiltertes HTML", "mittel", "A03", r"dangerouslySetInnerHTML|\.innerHTML\s*=|v-html=|\|\s*safe\b|mark_safe\(|html_safe|\{\{\{"),
     ("Schwache Kryptografie (MD5/SHA1/DES/ECB)", "mittel", "A02", r"(?i)\b(md5|sha1)\s*\(|hashlib\.(md5|sha1)|createHash\(['\"](md5|sha1)|\bDES\b|/ECB/|MODE_ECB"),
     ("Unsicherer Zufall für Sicherheitszwecke", "niedrig", "A02", r"Math\.random\(\)|\brandom\.(random|randint)\("),
@@ -107,7 +107,7 @@ def scan_secrets(root, rel, out):
                 m = re.search(pat, line)
                 if not m:
                     continue
-                if name == "Generisches Secret im Code" and PLACEHOLDER.search(line):
+                if name == "Generisches Secret im Code" and PLACEHOLDER.search(m.group(0)):
                     continue
                 out.append({"art": "secret", "befund": name, "schwere": sev, "datei": r, "zeile": i, "wert_maskiert": mask(m.group(0))})
 

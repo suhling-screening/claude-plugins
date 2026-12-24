@@ -40,8 +40,7 @@ HANDEL = [
     ("AGB", r"(?i)\b(agb|allgemeine geschäftsbedingungen|terms[-_ ]?(of[-_ ]?service|and[-_ ]?conditions))\b"),
     ("Widerrufsbelehrung", r"(?i)\b(widerrufsbelehrung|widerrufsrecht|right of withdrawal|cancellation policy)\b"),
     ("Widerrufsbutton (RL 2023/2673)", r"(?i)(vertrag widerrufen|widerruf\w* (hier|button|funktion)|withdraw from (the )?contract)"),
-    ("Bestellbutton mit Pflichttext", r"(?i)(zahlungspflichtig bestellen|kaufen|jetzt kaufen|kostenpflichtig (bestellen|abonnieren)|order with obligation to pay)"),
-    ("Kündigungsbutton (§ 312k BGB)", r"(?i)(verträge hier kündigen|vertrag kündigen|jetzt kündigen|kündigung bestätigen)"),
+    ("Kündigungsbutton (§ 312k BGB) mit Pflichttext", r"(?i)(verträge hier kündigen|jetzt kündigen)"),
     ("Grundpreis/Preisangaben", r"(?i)(grundpreis|pro (kg|liter|l|100 ?g|100 ?ml|m²)|inkl\.? (mwst|ust)|zzgl\.? versand)"),
     ("Veraltete OS-Plattform-Verlinkung (abgeschaltet 20.7.2025)", r"(?i)ec\.europa\.eu/consumers/odr|online-streitbeilegung"),
     ("Checkout/Bestellung vorhanden", r"(?i)\b(checkout|cart|warenkorb|kasse|subscription|abo(nnement)?|stripe|paypal|klarna|mollie)\b"),
@@ -144,7 +143,31 @@ def handel(root, rel):
                 e = res.setdefault(name, [])
                 if len(e) < 5:
                     e.append(f"{rel(p)}:{text.count(chr(10), 0, m.start()) + 1}")
-    return {name: res.get(name, []) for name, _ in HANDEL}
+    # Beschriftungen von Schaltflächen getrennt auswerten (nicht Funktionsnamen wie kaufen())
+    pflicht = re.compile(r"(?i)^\s*(zahlungspflichtig bestellen|kaufen|jetzt kaufen|kostenpflichtig (bestellen|abonnieren)|order with obligation to pay|buy now)\s*$")
+    label_re = re.compile(r"(?is)<(button|a|div|span)\b[^>]*>(.*?)</\1>|<input\b[^>]*type=[\"'](?:submit|button)[\"'][^>]*value=[\"']([^\"']*)")
+    klick = re.compile(r"(?i)(onclick|type=[\"']submit|role=[\"']button|<button)")
+    bestell, kuendig = [], []
+    for p, fn in walk(root):
+        if os.path.splitext(fn)[1].lower() not in MARKUP_EXT:
+            continue
+        text = read(p)
+        for m in label_re.finditer(text):
+            raw = m.group(0)
+            label = re.sub(r"<[^>]+>", "", m.group(2) or m.group(3) or "").strip()
+            if not label or len(label) > 60 or not klick.search(raw):
+                continue
+            ort = f"{rel(p)}:{text.count(chr(10), 0, m.start()) + 1}"
+            if re.search(r"(?i)(kauf|bestell|order|checkout|zahl|pay|weiter|abschlie)", raw):
+                bestell.append({"ort": ort, "beschriftung": label, "pflichttext_ok": bool(pflicht.match(label))})
+            if re.search(r"(?i)(kündig|kuendig|cancel)", raw):
+                kuendig.append({"ort": ort, "beschriftung": label,
+                                "pflichttext_ok": bool(re.match(r"(?i)^\s*(verträge hier kündigen|jetzt kündigen)\s*$", label)),
+                                "echte_schaltflaeche": bool(re.match(r"(?i)<(button|input|a)\b", raw))})
+    out = {name: res.get(name, []) for name, _ in HANDEL}
+    out["Bestell-Schaltflächen (Beschriftung)"] = bestell[:10]
+    out["Kündigungs-Elemente (Beschriftung)"] = kuendig[:10]
+    return out
 
 
 def main():
