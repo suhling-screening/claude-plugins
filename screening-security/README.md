@@ -34,7 +34,7 @@ Der Agent `sicherheits-reviewer` prüft Änderungen eigenständig.
 ## Installation
 
 ```
-/plugin marketplace add sta-ps/suhling-tooling-plugins
+/plugin marketplace add suhling-screening/claude-plugins
 /plugin install screening-security@suhling-screening
 ```
 

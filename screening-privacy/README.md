@@ -35,7 +35,7 @@ Claude nutzt die Prüfungen auch von selbst, wenn eine Frage passt (außer `audi
 ## Installation
 
 ```
-/plugin marketplace add sta-ps/suhling-tooling-plugins
+/plugin marketplace add suhling-screening/claude-plugins
 /plugin install screening-privacy@suhling-screening
 ```
 

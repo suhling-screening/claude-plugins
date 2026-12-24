@@ -25,7 +25,7 @@ Die Compliance-Eule prüft die Pflichten, die man im Code nachsehen kann und die
 ## Installation
 
 ```
-/plugin marketplace add sta-ps/suhling-tooling-plugins
+/plugin marketplace add suhling-screening/claude-plugins
 /plugin install screening-compliance@suhling-screening
 ```
 

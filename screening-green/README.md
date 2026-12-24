@@ -28,7 +28,7 @@ Die Grüne Eule zeigt dir, wo deine Software unnötig Strom, Rechenleistung und 
 ## Installation
 
 ```
-/plugin marketplace add sta-ps/suhling-tooling-plugins
+/plugin marketplace add suhling-screening/claude-plugins
 /plugin install screening-green@suhling-screening
 ```
 
