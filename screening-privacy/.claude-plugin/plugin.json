@@ -30,13 +30,7 @@
     "rechtsraum": {
       "type": "string",
       "title": "Rechtsraum",
-      "description": "Welches Recht gilt: DE (DSGVO, BDSG, TDDDG), AT (DSGVO, österr. DSG, TKG 2021), CH (revDSG, DSV, FMG) oder DACH (alle drei vergleichen).",
-      "options": [
-        "DE",
-        "AT",
-        "CH",
-        "DACH"
-      ],
+      "description": "Welches Recht gilt: DE, AT, CH oder DACH. DE = DSGVO, BDSG, TDDDG; AT = DSGVO, österr. DSG, TKG 2021; CH = revDSG, DSV, FMG; DACH = alle drei vergleichen.",
       "default": "DE"
     },
     "verantwortlicher": {

@@ -2,7 +2,7 @@
 description: Vollständiges DSGVO-Audit eines Projekts - führt PII-Scan, Datenflussanalyse, TOM-Entwurf, VVT-Entwurf und DSFA-Schwellwertanalyse nacheinander aus und fasst alles in einem Bericht zusammen.
 argument-hint: "[Pfad]"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Write, Bash(python3 *), Bash(git log *), Bash(git status *)
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # DSGVO-Audit

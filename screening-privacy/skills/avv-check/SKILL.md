@@ -1,7 +1,7 @@
 ---
 description: Prüft einen Auftragsverarbeitungsvertrag (AVV, DPA, Data Processing Agreement) gegen die Pflichtinhalte nach Art. 28 Abs. 3 DSGVO und markiert fehlende oder schwache Klauseln. Nutzen, wenn ein AVV, DPA oder Vertrag mit einem Dienstleister geprüft werden soll.
 argument-hint: "<Pfad zum Vertrag (PDF, DOCX, MD, TXT)>"
-allowed-tools: Read, Grep, Glob, Write, Bash(pdftotext *), Bash(python3 *)
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # AV-Vertrag gegen Art. 28 DSGVO prüfen
@@ -12,7 +12,7 @@ Zu prüfender Vertrag: $ARGUMENTS
 
 ## Ablauf
 
-1. Den Vertrag lesen. PDF mit dem Read-Werkzeug öffnen; falls das nicht geht, `pdftotext -layout` verwenden. Bei DOCX den Text extrahieren (z. B. `python3 -c` mit `zipfile`, Datei `word/document.xml`). Ist kein Pfad angegeben, nachfragen.
+1. Den Vertrag lesen. PDF mit dem Read-Werkzeug öffnen. Bei DOCX um eine PDF- oder Textfassung bitten, wenn das Lesen nicht gelingt. Ist kein Pfad angegeben, nachfragen.
 2. Für CH: Art. 9 DSG kennt keinen festen Pflichtkatalog. Die Checkliste dann als Best Practice anwenden und fehlende Punkte als "empfohlen" statt "Pflicht" kennzeichnen; zwingend sind Vertrag, Gewährleistung der Datensicherheit und Genehmigung von Unterauftragsbearbeitern. Unterliegt der Vertrag auch der DSGVO, gilt Art. 28 voll.
 3. Jeden Punkt der Checkliste `references/art28-checkliste.md` prüfen und mit Fundstelle (Ziffer/Abschnitt, kurzes Zitat höchstens ein Satz) belegen.
 4. Bewertung je Punkt: **erfüllt**, **teilweise / unklar**, **fehlt**. Nur aus dem Vertragstext bewerten, nicht aus Annahmen über den Anbieter.

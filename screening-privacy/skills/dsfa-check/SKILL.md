@@ -1,7 +1,7 @@
 ---
 description: Führt eine Schwellwertanalyse durch, ob für ein Feature oder System eine Datenschutz-Folgenabschätzung (DSFA) nach Art. 35 DSGVO nötig ist, anhand der DSK-Muss-Liste und der EDSA-Kriterien. Nutzen bei "DSFA", "Datenschutz-Folgenabschätzung", "DPIA" oder bei neuen Features mit Profiling, Überwachung, KI, Gesundheits- oder Standortdaten.
 argument-hint: "[Feature, Pfad oder Beschreibung]"
-allowed-tools: Read, Grep, Glob, Write
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Schwellwertanalyse DSFA (Art. 35 DSGVO)

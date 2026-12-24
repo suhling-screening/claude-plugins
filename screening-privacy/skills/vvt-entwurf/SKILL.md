@@ -1,7 +1,7 @@
 ---
 description: Erstellt aus dem Code einen Entwurf für das Verzeichnis von Verarbeitungstätigkeiten (VVT) nach Art. 30 DSGVO. Nutzen bei "VVT", "Verarbeitungsverzeichnis", "Verzeichnis der Verarbeitungstätigkeiten" oder wenn der Datenschutzbeauftragte technische Angaben braucht.
 argument-hint: "[Pfad oder Verarbeitungstätigkeit]"
-allowed-tools: Read, Grep, Glob, Write, Bash(python3 *)
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Entwurf Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO)

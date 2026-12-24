@@ -1,7 +1,7 @@
 ---
 description: Leitet aus Code, Konfiguration und Infrastruktur einen Entwurf der technischen und organisatorischen Maßnahmen (TOMs) nach Art. 32 DSGVO ab und zeigt Lücken mit konkreten Fixes. Nutzen bei "TOMs", "technische und organisatorische Maßnahmen", "Art. 32", Sicherheitsnachweis für Kunden oder als Anlage zum AV-Vertrag.
 argument-hint: "[Pfad]"
-allowed-tools: Read, Grep, Glob, Write
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Entwurf TOMs nach Art. 32 DSGVO

@@ -1,7 +1,7 @@
 ---
 description: Findet personenbezogene Daten im Code (Felder, Datenbankschemata, Logs, Testdaten, Hardcodes) und stuft sie nach DSGVO ein, inklusive besonderer Kategorien nach Art. 9. Nutzen, wenn gefragt wird, wo ein Projekt personenbezogene Daten verarbeitet, bei "PII-Scan", "personenbezogene Daten finden" oder vor einem Datenschutz-Audit.
 argument-hint: "[Pfad, Standard: Projektwurzel]"
-allowed-tools: Read, Grep, Glob, Bash(python3 *)
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Personenbezogene Daten im Code finden
@@ -12,9 +12,7 @@ Ziel: eine belastbare Liste, wo dieses Projekt personenbezogene Daten (Art. 4 Nr
 
 ## Ablauf
 
-1. **Musterscan ausführen** (lokal, ohne Netzwerk):
-   `python3 "${CLAUDE_PLUGIN_ROOT}/skills/pii-scan/scripts/pii_scan.py" "$ARGUMENTS"`
-   Ist kein Pfad angegeben, die Projektwurzel nehmen. Bei großen Projekten mit `--max-treffer 800` erneut aufrufen, wenn `treffer_gesamt` deutlich über `treffer_ausgegeben` liegt.
+1. **Musterscan mit Grep** (lokal, ohne Netzwerk): die Muster aus `references/suchmuster.md` im Pfad `$ARGUMENTS` durchsuchen, ist kein Pfad angegeben, in der Projektwurzel. Je Kategorie Anzahl und Fundstellen (Datei:Zeile) notieren.
 2. **Treffer im Kontext prüfen.** Der Scan liefert Hinweise, keine Gewissheit. Für jede Kategorie die wichtigsten Fundstellen lesen und entscheiden:
    - Echter Personenbezug oder falscher Treffer (z. B. `address` als Speicheradresse, `health` als Health-Check)?
    - Wo entsteht das Datum (Formular, API, Import), wo wird es gespeichert (Tabelle, Datei, Cache), wo verlassen es das System (Log, Drittanbieter, Export)?

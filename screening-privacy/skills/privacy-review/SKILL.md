@@ -1,7 +1,7 @@
 ---
 description: Privacy-by-Design-Review einer Code-Änderung (Diff, Branch, Pull Request) nach Art. 25 DSGVO - neue personenbezogene Felder, Logs, Drittanbieter, Löschung, Zugriffsrechte. Nutzen bei "Datenschutz-Review", "Privacy Review", vor einem Merge oder wenn Änderungen personenbezogene Daten berühren.
 argument-hint: "[Basis-Branch oder Commit-Bereich, Standard: Änderungen gegenüber main]"
-allowed-tools: Read, Grep, Glob, Bash(git diff *), Bash(git log *), Bash(git status *), Bash(git merge-base *)
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Privacy-by-Design-Review einer Änderung

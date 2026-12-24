@@ -45,7 +45,7 @@ Beim Aktivieren fragt Claude Code vier Einstellungen ab: Rechtsraum (DE, AT, CH 
 
 ## Datenschutz des Plugins selbst
 
-- Der Musterscan (`skills/pii-scan/scripts/pii_scan.py`) läuft lokal, nur mit der Python-Standardbibliothek, ohne Netzwerkzugriff.
+- Der Musterscan läuft lokal mit der eingebauten Suche von Claude Code (Muster in `skills/pii-scan/references/suchmuster.md`), ohne Programme und ohne Netzwerkzugriff.
 - Das Plugin enthält keine Hooks und keine MCP-Server und sendet keine Daten an suhling tooling.
 - Der Code wird wie jede Claude-Code-Sitzung von Claude verarbeitet; dafür gelten die Bedingungen Ihres Anthropic-Vertrags.
 

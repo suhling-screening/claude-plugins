@@ -1,7 +1,7 @@
 ---
 name: datenschutz-reviewer
 description: Prüft Code-Änderungen eigenständig auf Datenschutzrisiken nach DSGVO (neue personenbezogene Daten, PII in Logs, neue Drittanbieter, fehlende Löschung, Zugriffsrechte). Proaktiv einsetzen nach Änderungen an Datenmodellen, Formularen, APIs, Logging, Analytics oder Abhängigkeiten.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, LS
 model: sonnet
 color: blue
 ---

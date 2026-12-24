@@ -1,7 +1,7 @@
 ---
 description: Analysiert, wohin personenbezogene Daten fließen - Empfänger, Auftragsverarbeiter, Drittanbieter-SDKs, Drittlandtransfers, Cookies und Tracking (DSGVO Art. 28, 44 ff., § 25 TDDDG). Nutzen bei Fragen nach Datenflüssen, Drittanbietern, Cookie-Banner, US-Transfers oder für die Datenschutzerklärung.
 argument-hint: "[Pfad oder Komponente]"
-allowed-tools: Read, Grep, Glob, Bash(python3 *)
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Datenflüsse und Empfänger analysieren
@@ -12,8 +12,7 @@ Ziel: eine vollständige Liste, welche personenbezogenen Daten das System an wen
 
 ## Ablauf
 
-1. Liegt ein aktueller Bericht `${user_config.ausgabe_ordner}/pii-scan.md` vor, ihn als Ausgangspunkt lesen. Sonst den Scan ausführen:
-   `python3 "${CLAUDE_PLUGIN_ROOT}/skills/pii-scan/scripts/pii_scan.py" "$ARGUMENTS"` und die Abschnitte `drittanbieter` und `cookies_und_speicher` auswerten.
+1. Liegt ein aktueller Bericht `${user_config.ausgabe_ordner}/pii-scan.md` vor, ihn als Ausgangspunkt lesen. Sonst die Abschnitte **Drittanbieter und Dienste** sowie **Cookies und lokaler Speicher** aus `${CLAUDE_PLUGIN_ROOT}/skills/pii-scan/references/suchmuster.md` mit Grep durchsuchen.
 2. **Abhängigkeiten prüfen:** `package.json`, `requirements*.txt`, `pyproject.toml`, `Gemfile`, `go.mod`, `composer.json`, `pom.xml`, `build.gradle`, Dockerfiles, Infrastruktur-Code (Terraform, Helm, CDK). Jede Bibliothek, die Daten an einen externen Dienst sendet, ist ein Empfänger.
 3. **Ausgehende Aufrufe finden:** HTTP-Clients (`fetch`, `axios`, `requests`, `http.Client`), Webhooks, Mail- und SMS-Versand, Queues, Exporte, Einbettungen im Frontend (Skripte, Fonts, iFrames, Maps, Videos).
 4. **Für jeden Empfänger** bestimmen: welche Datenkategorien, Zweck, Rolle (Auftragsverarbeiter, eigener Verantwortlicher, gemeinsam Verantwortlicher - als Prüfpunkt formulieren), Region der Verarbeitung laut Konfiguration (z. B. `region: eu-central-1`), Drittland ja/nein.
