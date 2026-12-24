@@ -45,5 +45,10 @@
       "default": "docs/ai"
     }
   },
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://suhlingtooling.com",
+  "repository": "https://github.com/suhling-screening/claude-plugins",
+  "documentationUrl": "https://github.com/suhling-screening/claude-plugins/tree/main/screening-ai#readme",
+  "supportUrl": "https://github.com/suhling-screening/claude-plugins/issues",
+  "privacyPolicyUrl": "https://github.com/suhling-screening/claude-plugins/tree/main/screening-ai#readme"
 }
