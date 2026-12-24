@@ -37,6 +37,7 @@ LIBS = [
     ("Spracherkennung / TTS", "Audio-KI", r"\bwhisper\b|speech_to_text|SpeechRecognizer|elevenlabs|text_to_speech"),
     ("Bild-/Videogenerierung", "GenAI Bild/Video – Kennzeichnung Art. 50", r"dall-e|dalle|stable[_-]?diffusion|diffusers|midjourney|images\.generate|replicate"),
     ("Chatbot-UI", "Interaktion mit Menschen – Art. 50 Abs. 1", r"(?i)chatbot|chat_?widget|assistant_?message|useChat\(|role\s*:\s*['\"]assistant"),
+    ("Chat-Schnittstelle", "Menschen chatten vermutlich mit KI – Art. 50 Abs. 1 prüfen", r"(?i)(app|router|server)\.(post|get|route)\(\s*['\"`][^'\"`]*(chat|ask|assistant|support|bot|frage)|chat\.completions\.create|messages\.create\(|responses\.create\("),
 ]
 USE_HINTS = [
     ("Bewerber/Personal (Anhang III Nr. 4)", r"(?i)\b(applicant|bewerb|candidate|recruit|hiring|cv_?pars|lebenslauf|employee_?score|performance_?review)\w*"),
