@@ -14,6 +14,8 @@
 
 ## Installation
 
+Starten Sie im Terminal Claude Code mit `claude`. Geben Sie dann **in Claude Code** die folgenden Befehle ein, jeden einzeln mit Enter. Befehle mit „/“ am Anfang funktionieren nicht direkt im Terminal.
+
 ```
 /plugin marketplace add suhling-screening/claude-plugins
 /plugin install screening-privacy@suhling-screening
