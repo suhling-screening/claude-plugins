@@ -23,4 +23,12 @@
 /plugin install screening-green@suhling-screening
 ```
 
+**Einstellungen:** Jede Eule fragt nach Rechtsraum (DE, AT, CH oder DACH), Organisation und Ausgabeordner. Sie können die Werte gleich bei der Installation im Terminal setzen, zum Beispiel für Österreich:
+
+```
+claude plugin install screening-compliance@suhling-screening --config rechtsraum=AT --config organisation="Muster GmbH, Wien"
+```
+
+Fehlt eine Einstellung, fragt die Eule beim ersten Lauf nach dem Rechtsraum und nimmt sonst DE.
+
 Jede Eule hat einen Befehl `audit`, der alles auf einmal prüft, z. B. `/screening-security:audit`. Alle Scanner arbeiten lokal ohne Netzwerk. Technische Prüfungen, keine Rechtsberatung.
