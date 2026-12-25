@@ -4,6 +4,8 @@ argument-hint: "[Pfad]"
 allowed-tools: Read, Grep, Glob, Write, Bash(python3 *)
 ---
 
+**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, organisation = [Organisation eintragen], ausgabe_ordner = docs/ai) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+
 # LLM-Sicherheit nach OWASP Top 10 for LLM 2025
 
 1. Scan: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ai_scan.py" "$ARGUMENTS"`, besonders die Hinweise zu Prompt-Injection und ungeprüfter Ausgabe.
