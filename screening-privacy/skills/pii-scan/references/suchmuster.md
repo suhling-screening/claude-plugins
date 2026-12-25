@@ -1,6 +1,6 @@
 # Suchmuster für den PII-Scan
 
-Diese Muster mit dem Werkzeug Grep durchsuchen (Groß-/Kleinschreibung ignorieren, außer bei Werten). Ordner wie `node_modules`, `vendor`, `dist`, `build`, `.git`, `.venv` sowie `*.min.js`, `*.map` und Lockdateien auslassen. Treffer in Pfaden mit test, spec, fixture, seed, mock oder sample gesondert ausweisen: dort sind echte Daten ein Risiko.
+Diese Muster mit dem Werkzeug Grep durchsuchen (Groß-/Kleinschreibung ignorieren, außer bei Werten). Ordner mit fremden Bibliotheken, Build-Ausgaben und Versionsverwaltung sowie verkleinerte Skripte, Kartendateien und Sperrdateien der Paketverwaltung auslassen. Treffer in Pfaden mit test, spec, fixture, seed, mock oder sample gesondert ausweisen: dort sind echte Daten ein Risiko.
 
 Jeder Treffer ist ein Hinweis, keine Gewissheit, und muss im Kontext gelesen werden.
 
@@ -58,20 +58,20 @@ Zeilen mit diesen Aufrufen, in denen zugleich ein Feldname von oben vorkommt, si
 | Hotjar | `(hotjar\|hj\()` |
 | Microsoft Clarity | `clarity\.ms` |
 | Mixpanel | `mixpanel` |
-| Segment | `(segment\.(com\|io)\|analytics-next\|@segment/)` |
+| Segment | `(segment\.(com\|io)\|analytics-next)` |
 | Amplitude | `amplitude` |
 | PostHog | `posthog` |
-| Sentry | `(sentry\.io\|@sentry/\|sentry_sdk\|sentry-sdk)` |
+| Sentry | `(sentry\.io\|sentry_sdk\|sentry-sdk)` |
 | Datadog | `(datadog\|dd-trace\|ddtrace)` |
 | New Relic | `newrelic` |
 | LogRocket / FullStory | `(logrocket\|fullstory)` |
 | Intercom / Zendesk / HubSpot | `(intercom\|zendesk\|hubspot\|hs-scripts)` |
 | Stripe / PayPal | `(stripe\|paypal\|braintree)` |
 | Firebase | `(firebase\|firestore\|crashlytics)` |
-| AWS | `(aws-sdk\|@aws-sdk/\|boto3\|amazonaws\.com)` |
-| Google Cloud | `(@google-cloud/\|google\.cloud\|(?<!fonts\.)(?<!maps\.)googleapis\.com)` |
-| Azure | `(@azure/\|azure\.\|windows\.net)` |
-| OpenAI / Anthropic / LLM-APIs | `(openai\|api\.anthropic\.com\|@anthropic-ai/\|anthropic\b\|cohere\|mistralai)` |
+| AWS | `(aws-sdk\|boto3\|amazonaws\.com)` |
+| Google Cloud | `(google-cloud\|google\.cloud\|(?<!fonts\.)(?<!maps\.)googleapis\.com)` |
+| Azure | `(azure\.\|windows\.net)` |
+| OpenAI / Anthropic / LLM-APIs | `(openai\|api\.anthropic\.com\|anthropic\b\|cohere\|mistralai)` |
 | Twilio / SendGrid / Mailchimp / Brevo | `(twilio\|sendgrid\|mailchimp\|mandrill\|sendinblue\|brevo\|mailgun\|postmark)` |
 | reCAPTCHA / hCaptcha | `(recaptcha\|hcaptcha)` |
 | YouTube / Vimeo / Maps-Embeds | `(youtube\.com/embed\|player\.vimeo\|maps\.googleapis\|google\.com/maps)` |

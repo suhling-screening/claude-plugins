@@ -32,12 +32,7 @@ Alle Befehle:
 
 Claude nutzt die Prüfungen auch von selbst, wenn eine Frage passt (außer `audit`, das nur per Befehl startet). Der Agent `datenschutz-reviewer` prüft Änderungen eigenständig.
 
-## Installation
-
-```
-/plugin marketplace add suhling-screening/claude-plugins
-/plugin install screening-privacy@suhling-screening
-```
+## Einstellungen
 
 Die Eule fragt beim ersten Lauf nach dem Rechtsraum (DE, AT, CH oder DACH, ohne Antwort DE). Verantwortlichen und Datenschutzbeauftragten nennen Sie im Gespräch, sonst setzt sie Platzhalter. Berichte landen im Ordner docs/datenschutz.
 
