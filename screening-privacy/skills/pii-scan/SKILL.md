@@ -4,17 +4,17 @@ argument-hint: "[Pfad, Standard: Projektwurzel]"
 allowed-tools: Read, Grep, Glob, LS
 ---
 
-**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, verantwortlicher = [Verantwortlichen eintragen], dsb_kontakt = [Datenschutzbeauftragten eintragen oder 'nicht benannt'], ausgabe_ordner = docs/datenschutz) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+**Einstellungen:** Frage zu Beginn einmal kurz nach dem Rechtsraum (DE, AT, CH oder DACH), falls er nicht schon genannt ist; ohne Antwort gilt DE. Den Verantwortlichen und den Datenschutzbeauftragten übernimmst du aus dem Gespräch; sonst setzt du die Platzhalter [Verantwortlichen eintragen] und [Datenschutzbeauftragten eintragen oder nicht benannt]. Berichte schreibst du in den Ordner docs/datenschutz im Projekt. Nenne getroffene Annahmen im Bericht.
 
 # Personenbezogene Daten im Code finden
 
-**Rechtsraum:** ${user_config.rechtsraum}. Lies zuerst `${CLAUDE_PLUGIN_ROOT}/vorlagen/rechtsraeume.md` und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
+**Rechtsraum:** der gewählte Rechtsraum. Lies zuerst `../../vorlagen/rechtsraeume.md` (vom Ordner dieses Skills aus) und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
 
 Ziel: eine belastbare Liste, wo dieses Projekt personenbezogene Daten (Art. 4 Nr. 1 DSGVO) erhebt, speichert, loggt oder weitergibt.
 
 ## Ablauf
 
-1. **Musterscan mit Grep** (lokal, ohne Netzwerk): die Muster aus `references/suchmuster.md` im Pfad `$ARGUMENTS` durchsuchen, ist kein Pfad angegeben, in der Projektwurzel. Je Kategorie Anzahl und Fundstellen (Datei:Zeile) notieren.
+1. **Musterscan mit Grep** (lokal, ohne Netzwerk): die Muster aus `references/suchmuster.md` im Pfad `die angegebene Auswahl` durchsuchen, ist kein Pfad angegeben, in der Projektwurzel. Je Kategorie Anzahl und Fundstellen (Datei:Zeile) notieren.
 2. **Treffer im Kontext prüfen.** Der Scan liefert Hinweise, keine Gewissheit. Für jede Kategorie die wichtigsten Fundstellen lesen und entscheiden:
    - Echter Personenbezug oder falscher Treffer (z. B. `address` als Speicheradresse, `health` als Health-Check)?
    - Wo entsteht das Datum (Formular, API, Import), wo wird es gespeichert (Tabelle, Datei, Cache), wo verlassen es das System (Log, Drittanbieter, Export)?
@@ -24,12 +24,12 @@ Ziel: eine belastbare Liste, wo dieses Projekt personenbezogene Daten (Art. 4 Nr
 
 ## Ergebnis
 
-Schreibe `${user_config.ausgabe_ordner}/pii-scan.md` (Ordner bei Bedarf anlegen) mit:
+Schreibe `docs/datenschutz/pii-scan.md` (Ordner bei Bedarf anlegen) mit:
 
 1. Kurzfazit in 3 Sätzen: Umfang, Art.-9-Daten ja/nein, größtes Risiko.
 2. Tabelle **Datenkategorien**: Kategorie | Betroffene (Kunden, Beschäftigte, Nutzer ...) | Fundstellen (Datei:Zeile, max. 3) | Speicherort | Art. 9/10.
 3. Tabelle **Risiken**: Risiko | Fundstelle | Schwere (hoch/mittel/niedrig) | Konkreter Fix.
 4. **Prüfpunkte** für den Datenschutzbeauftragten (rechtliche Fragen, die du nicht entscheidest).
-5. Den Hinweisblock aus `${CLAUDE_PLUGIN_ROOT}/vorlagen/hinweis.md` unverändert am Ende.
+5. Den Hinweisblock aus `../../vorlagen/hinweis.md` (vom Ordner dieses Skills aus) unverändert am Ende.
 
 Gib im Chat nur das Kurzfazit und den Pfad zum Bericht aus. Zitiere keine echten personenbezogenen Werte aus dem Code in den Bericht, sondern nur Datei und Zeile.

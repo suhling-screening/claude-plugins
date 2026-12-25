@@ -4,15 +4,15 @@ argument-hint: "[Basis-Branch oder Commit-Bereich, Standard: Änderungen gegenü
 allowed-tools: Read, Grep, Glob, LS
 ---
 
-**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, verantwortlicher = [Verantwortlichen eintragen], dsb_kontakt = [Datenschutzbeauftragten eintragen oder 'nicht benannt'], ausgabe_ordner = docs/datenschutz) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+**Einstellungen:** Frage zu Beginn einmal kurz nach dem Rechtsraum (DE, AT, CH oder DACH), falls er nicht schon genannt ist; ohne Antwort gilt DE. Den Verantwortlichen und den Datenschutzbeauftragten übernimmst du aus dem Gespräch; sonst setzt du die Platzhalter [Verantwortlichen eintragen] und [Datenschutzbeauftragten eintragen oder nicht benannt]. Berichte schreibst du in den Ordner docs/datenschutz im Projekt. Nenne getroffene Annahmen im Bericht.
 
 # Privacy-by-Design-Review einer Änderung
 
-**Rechtsraum:** ${user_config.rechtsraum}. Lies zuerst `${CLAUDE_PLUGIN_ROOT}/vorlagen/rechtsraeume.md` und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
+**Rechtsraum:** der gewählte Rechtsraum. Lies zuerst `../../vorlagen/rechtsraeume.md` (vom Ordner dieses Skills aus) und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
 
 ## Ablauf
 
-1. Änderung bestimmen: ist `$ARGUMENTS` gesetzt, diesen Bereich nehmen (z. B. `main...HEAD`); sonst nicht committete Änderungen plus `git diff $(git merge-base HEAD main)...HEAD`. Gibt es keinen `main`-Branch, `master` versuchen oder nachfragen.
+1. Änderung bestimmen: Nimm die Dateien oder den Ausschnitt, den die Nutzerin oder der Nutzer nennt oder in den Chat einfügt. Ist nichts genannt, frage einmal kurz, welche Dateien oder welche Änderung geprüft werden sollen.
 2. Jede geänderte Datei auf diese Fragen prüfen:
    - **Neue Daten:** Werden neue personenbezogene Felder erhoben oder gespeichert? Ist jedes davon für den Zweck nötig (Datenminimierung, Art. 5 Abs. 1 lit. c)?
    - **Besondere Kategorien:** Kommen Art.-9-Daten hinzu?

@@ -5,15 +5,15 @@ disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, LS
 ---
 
-**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, verantwortlicher = [Verantwortlichen eintragen], dsb_kontakt = [Datenschutzbeauftragten eintragen oder 'nicht benannt'], ausgabe_ordner = docs/datenschutz) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+**Einstellungen:** Frage zu Beginn einmal kurz nach dem Rechtsraum (DE, AT, CH oder DACH), falls er nicht schon genannt ist; ohne Antwort gilt DE. Den Verantwortlichen und den Datenschutzbeauftragten übernimmst du aus dem Gespräch; sonst setzt du die Platzhalter [Verantwortlichen eintragen] und [Datenschutzbeauftragten eintragen oder nicht benannt]. Berichte schreibst du in den Ordner docs/datenschutz im Projekt. Nenne getroffene Annahmen im Bericht.
 
 # DSGVO-Audit
 
-**Rechtsraum:** ${user_config.rechtsraum}. Lies zuerst `${CLAUDE_PLUGIN_ROOT}/vorlagen/rechtsraeume.md` und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
+**Rechtsraum:** der gewählte Rechtsraum. Lies zuerst `../../vorlagen/rechtsraeume.md` (vom Ordner dieses Skills aus) und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
 
-Projekt: $ARGUMENTS (leer = Projektwurzel)
-Verantwortlicher: ${user_config.verantwortlicher}
-Ausgabe: `${user_config.ausgabe_ordner}/`
+Projekt: der angegebene Pfad, sonst die Projektwurzel
+Verantwortlicher: der Verantwortliche (siehe Einstellungen)
+Ausgabe: `docs/datenschutz/`
 
 Führe die folgenden Schritte nacheinander aus. Jeder Schritt folgt den Anweisungen des genannten Skills dieses Plugins und schreibt seine eigene Datei. Nach jedem Schritt im Chat eine Zeile Fortschritt melden.
 
@@ -23,14 +23,14 @@ Führe die folgenden Schritte nacheinander aus. Jeder Schritt folgt den Anweisun
 4. `vvt-entwurf` → `vvt-entwurf.md`
 5. `dsfa-check` für das Gesamtsystem → `dsfa-schwellwert.md`
 
-Danach `${user_config.ausgabe_ordner}/audit-bericht.md` schreiben:
+Danach `docs/datenschutz/audit-bericht.md` schreiben:
 
 1. **Management-Zusammenfassung** (max. 10 Zeilen): Reifegrad Ampel (rot/gelb/grün) mit Begründung, die 5 wichtigsten Maßnahmen.
 2. **Kennzahlen:** Datenkategorien, davon Art. 9, Empfänger, Drittlandtransfers, einwilligungspflichtige Zugriffe, TOM-Lücken, DSFA-Ergebnis.
 3. **Maßnahmenplan:** Tabelle Maßnahme | Bereich | Priorität (sofort / 30 Tage / 90 Tage) | Aufwand (S/M/L) | Verantwortlich (Entwicklung / DSB / Geschäftsführung).
 4. **Offene rechtliche Prüfpunkte**, gesammelt aus allen Einzelberichten.
 5. Links auf die Einzelberichte.
-6. Hinweisblock aus `${CLAUDE_PLUGIN_ROOT}/vorlagen/hinweis.md`.
+6. Hinweisblock aus `../../vorlagen/hinweis.md` (vom Ordner dieses Skills aus).
 
 Schreibe keine echten personenbezogenen Werte aus dem Code in die Berichte.
 

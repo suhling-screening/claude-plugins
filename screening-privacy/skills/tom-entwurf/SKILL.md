@@ -4,13 +4,13 @@ argument-hint: "[Pfad]"
 allowed-tools: Read, Grep, Glob, LS
 ---
 
-**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, verantwortlicher = [Verantwortlichen eintragen], dsb_kontakt = [Datenschutzbeauftragten eintragen oder 'nicht benannt'], ausgabe_ordner = docs/datenschutz) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+**Einstellungen:** Frage zu Beginn einmal kurz nach dem Rechtsraum (DE, AT, CH oder DACH), falls er nicht schon genannt ist; ohne Antwort gilt DE. Den Verantwortlichen und den Datenschutzbeauftragten übernimmst du aus dem Gespräch; sonst setzt du die Platzhalter [Verantwortlichen eintragen] und [Datenschutzbeauftragten eintragen oder nicht benannt]. Berichte schreibst du in den Ordner docs/datenschutz im Projekt. Nenne getroffene Annahmen im Bericht.
 
 # Entwurf TOMs nach Art. 32 DSGVO
 
-**Rechtsraum:** ${user_config.rechtsraum}. Lies zuerst `${CLAUDE_PLUGIN_ROOT}/vorlagen/rechtsraeume.md` und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
+**Rechtsraum:** der gewählte Rechtsraum. Lies zuerst `../../vorlagen/rechtsraeume.md` (vom Ordner dieses Skills aus) und wende Begriffe, Normen und Pflichten dieses Rechtsraums an. Die DSGVO-Verweise in diesen Anweisungen gelten für DE und AT; für CH die Entsprechung aus der Tabelle nehmen. Bei DACH Unterschiede je Land ausweisen.
 
-Verantwortlicher: ${user_config.verantwortlicher}
+Verantwortlicher: der Verantwortliche (siehe Einstellungen)
 
 ## Ablauf
 
@@ -29,12 +29,12 @@ Verantwortlicher: ${user_config.verantwortlicher}
 
 ## Ergebnis
 
-Schreibe `${user_config.ausgabe_ordner}/tom-entwurf.md`:
+Schreibe `docs/datenschutz/tom-entwurf.md`:
 
 1. Kurzfazit mit Anzahl umgesetzt / teilweise / fehlend.
 2. Je Schutzziel eine Tabelle: Maßnahme | Status | Beleg (Datei:Zeile oder Konfiguration) | Empfehlung.
 3. **Top-5-Lücken** priorisiert nach Risiko für Betroffene, jeweils mit konkretem Umsetzungsvorschlag im Stack des Projekts.
 4. Liste organisatorischer Fragen an den Verantwortlichen.
-5. Hinweisblock aus `${CLAUDE_PLUGIN_ROOT}/vorlagen/hinweis.md`.
+5. Hinweisblock aus `../../vorlagen/hinweis.md` (vom Ordner dieses Skills aus).
 
 Die Datei ist als Anlage für AV-Verträge gedacht: neutrale, sachliche Sprache, keine internen Hostnamen oder Secrets übernehmen.
