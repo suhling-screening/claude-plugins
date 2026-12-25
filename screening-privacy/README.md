@@ -39,7 +39,7 @@ Claude nutzt die Prüfungen auch von selbst, wenn eine Frage passt (außer `audi
 /plugin install screening-privacy@suhling-screening
 ```
 
-Beim Aktivieren fragt Claude Code vier Einstellungen ab: Rechtsraum (DE, AT, CH oder DACH), Verantwortlicher, Datenschutzbeauftragter und Ausgabeordner (Standard `docs/datenschutz`). Ändern mit `/plugin configure screening-privacy@suhling-screening`.
+Die Eule fragt beim ersten Lauf nach dem Rechtsraum (DE, AT, CH oder DACH, ohne Antwort DE). Verantwortlichen und Datenschutzbeauftragten nennen Sie im Gespräch, sonst setzt sie Platzhalter. Berichte landen im Ordner docs/datenschutz.
 
 **Wichtig:** Die Eule liefert technische Analysen und Entwürfe, keine Rechtsberatung. Die Ergebnisse sollte dein Datenschutzbeauftragter prüfen.
 
