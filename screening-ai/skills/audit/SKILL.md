@@ -5,6 +5,8 @@ disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Write, Bash(python3 *), Bash(git log *), Bash(git status *)
 ---
 
+**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, organisation = [Organisation eintragen], ausgabe_ordner = docs/ai) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+
 # KI-Screening
 
 **Rechtsraum:** ${user_config.rechtsraum}. Lies zuerst `${CLAUDE_PLUGIN_ROOT}/vorlagen/rechtsrahmen.md` und verwende Normen, Fristen und Behörden dieses Rechtsraums. Bei DACH Unterschiede je Land ausweisen.
@@ -22,3 +24,5 @@ Nacheinander, jeweils nach den Anweisungen des Skills, mit einer Zeile Fortschri
 Danach `${user_config.ausgabe_ordner}/ki-bericht.md`: Management-Zusammenfassung mit Ampel, Kennzahlen (KI-Systeme, davon verboten/hochriskant/transparenzpflichtig, Rolle, LLM-Befunde), Fristen-Übersicht, Maßnahmenplan (Priorität, Aufwand, verantwortlich), offene Fragen, Links und Hinweisblock.
 
 Wenn ein System als verboten eingestuft wird, das im Chat sofort und deutlich melden.
+
+**Genauigkeit:** Jede Aussage im Bericht muss sich auf eine eigene Fundstelle (Datei:Zeile) stützen. Übernimm keine Befunde aus anderen Berichten, ohne sie selbst nachzuprüfen. Zähle alle Zahlen der Zusammenfassung (z. B. hoch/mittel/niedrig) aus der Befundtabelle aus und prüfe vor dem Speichern, dass sie übereinstimmen.

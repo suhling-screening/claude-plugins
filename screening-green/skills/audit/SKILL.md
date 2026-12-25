@@ -5,6 +5,8 @@ disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Write, Bash(python3 *), Bash(which *)
 ---
 
+**Einstellungen:** Ist ein Wert oben leer oder steht dort noch der unersetzte Platzhalter mit „user_config“, nimm die Standardwerte (rechtsraum = DE, organisation = [Organisation eintragen], ausgabe_ordner = docs/green) und nenne das im Bericht unter „Annahmen“. Den Rechtsraum fragst du in diesem Fall einmal kurz nach, bevor du loslegst; ohne Antwort gilt DE.
+
 # Nachhaltigkeits-Screening
 
 **Rechtsraum:** ${user_config.rechtsraum}. Lies zuerst `${CLAUDE_PLUGIN_ROOT}/vorlagen/rahmen.md` für Normen, Methoden und Rechtslage. Bei DACH Unterschiede je Land ausweisen.
@@ -19,3 +21,5 @@ Nacheinander nach den Anweisungen der Skills, mit einer Zeile Fortschritt im Cha
 5. `green-claims`
 
 Danach `${user_config.ausgabe_ordner}/nachhaltigkeits-bericht.md`: Management-Zusammenfassung mit Ampel, Kennzahlen (Hotspots, Regionen, Web-Gewicht, SCI-Spanne, riskante Aussagen), Maßnahmenplan mit Wirkung, Aufwand und Kosteneffekt, Bausteine für Nachhaltigkeitsbericht und Blauer-Engel-Kriterien, Links und Hinweisblock.
+
+**Genauigkeit:** Jede Aussage im Bericht muss sich auf eine eigene Fundstelle (Datei:Zeile) stützen. Übernimm keine Befunde aus anderen Berichten, ohne sie selbst nachzuprüfen. Zähle alle Zahlen der Zusammenfassung (z. B. hoch/mittel/niedrig) aus der Befundtabelle aus und prüfe vor dem Speichern, dass sie übereinstimmen.
